@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,14 +8,58 @@
 </head>
 <body>
 
-  <!-- Opening animation -->
-  <div id="intro">
-    <div class="intro-logo">N</div>
-    <h1>NEXORA</h1>
-    <p>Smarter Solutions</p>
+  <!-- CINEMATIC OPENING -->
+  <div id="cinematic">
+    <canvas id="river"></canvas>
+    <canvas id="scene"></canvas>
+
+    <div id="title">
+      <span id="tt">NEXORA</span>
+    </div>
+
+    <button id="skip">Skip intro</button>
+
+    <!-- CINEMATIC LOGIN -->
+    <div id="login">
+      <div class="card" id="card">
+
+        <div id="fw">
+          <p class="brand">NEXORA</p>
+          <h1>Sign in</h1>
+          <p class="sub">Welcome back. Pick up where you left off.</p>
+
+          <form id="f" novalidate>
+            <div class="f">
+              <input id="em" type="email" placeholder=" " autocomplete="email">
+              <label for="em">Email</label>
+            </div>
+
+            <div class="f">
+              <input id="pw" type="password" placeholder=" " autocomplete="current-password">
+              <label for="pw">Password</label>
+              <button id="eye" type="button" aria-label="Show or hide password">&#128065;</button>
+            </div>
+
+            <button id="go" type="submit">
+              <span class="t">Sign in</span>
+              <i class="sp"></i>
+            </button>
+          </form>
+
+          <p class="hint">Demo: any valid email and password will work.</p>
+        </div>
+
+        <div id="ok">
+          <div class="tick">&#10003;</div>
+          <h1>You're signed in</h1>
+          <p class="sub">Welcome to NEXORA.</p>
+        </div>
+
+      </div>
+    </div>
   </div>
 
-  <!-- Main application -->
+  <!-- MAIN NEXORA APPLICATION -->
   <div id="app">
 
     <header class="topbar">
@@ -31,6 +74,7 @@
     </header>
 
     <div class="layout">
+
       <aside class="sidebar">
         <h3>WORKSPACE</h3>
         <button class="nav-btn active" data-page="dashboard">Dashboard</button>
@@ -41,6 +85,7 @@
 
       <main class="content">
 
+        <!-- DASHBOARD -->
         <section id="dashboard" class="page active">
           <h2>Business Dashboard</h2>
           <p class="subtitle">Your business at a glance.</p>
@@ -50,14 +95,17 @@
               <p>Total Revenue</p>
               <h2 id="totalRevenue">$0.00</h2>
             </div>
+
             <div class="stat-card">
               <p>Total Orders</p>
               <h2 id="totalOrders">0</h2>
             </div>
+
             <div class="stat-card">
               <p>Products</p>
               <h2 id="totalProducts">0</h2>
             </div>
+
             <div class="stat-card">
               <p>Low Stock</p>
               <h2 id="lowStock">0</h2>
@@ -71,14 +119,25 @@
               <button class="primary-btn" data-go="sales">Record a Sale</button>
             </div>
           </div>
+
+          <!-- NEXORA DOCS -->
+          <div class="app-card" id="docsCard">
+            <div class="app-icon">📄</div>
+            <h3>NEXORA Docs</h3>
+            <p id="docsStatus">Checking availability...</p>
+            <button id="docsButton" onclick="openDocs()">Open Docs</button>
+          </div>
+
         </section>
 
+        <!-- INVENTORY -->
         <section id="inventory" class="page">
           <h2>Inventory Manager</h2>
           <p class="subtitle">Add and manage your products.</p>
 
           <div class="panel">
             <h3>Add a Product</h3>
+
             <form id="productForm">
               <input id="productName" type="text" placeholder="Product name" required>
               <input id="productPrice" type="number" min="0.01" step="0.01" placeholder="Price" required>
@@ -93,6 +152,7 @@
           </div>
         </section>
 
+        <!-- SALES -->
         <section id="sales" class="page">
           <h2>Record a Sale</h2>
           <p class="subtitle">Keep track of your business sales.</p>
@@ -109,13 +169,16 @@
 
               <button class="primary-btn" type="submit">Complete Sale</button>
             </form>
+
             <p id="saleMessage"></p>
           </div>
         </section>
 
+        <!-- SALES HISTORY -->
         <section id="history" class="page">
           <h2>Sales History</h2>
           <p class="subtitle">Review your recorded orders.</p>
+
           <div class="panel">
             <div id="salesHistory"></div>
           </div>
@@ -125,26 +188,16 @@
     </div>
   </div>
 
+  <!-- DOCS WELCOME POPUP -->
+  <div id="docsWelcome" class="docs-modal">
+    <div class="docs-modal-content">
+      <h2>📄 Welcome to NEXORA Docs!</h2>
+      <p>Your document workspace is ready.</p>
+      <button onclick="openDocs()">Launch Docs</button>
+      <button onclick="closeDocsPopup()">Continue to Dashboard</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
-<!-- NEXORA DOCS APP -->
-<div class="app-card" id="docsCard">
-    <div class="app-icon">📄</div>
-    <h3>NEXORA Docs</h3>
-    <p id="docsStatus">Checking availability...</p>
-
-    <button id="docsButton" onclick="openDocs()">
-        Open Docs
-    </button>
-</div>
-
-<!-- DOCS WELCOME POPUP -->
-<div id="docsWelcome" class="docs-modal">
-    <div class="docs-modal-content">
-        <h2>📄 Welcome to NEXORA Docs!</h2>
-        <p>Your document workspace is ready.</p>
-        <button onclick="openDocs()">Launch Docs</button>
-        <button onclick="closeDocsPopup()">Continue to Dashboard</button>
-    </div>
-</div>
