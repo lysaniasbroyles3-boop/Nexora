@@ -1050,40 +1050,67 @@ f.onsubmit = e => {
 };
 
 /* ==========================================
-   MASTER CINEMATIC CLOCK
+   NEXORA CINEMATIC ENGINE 2.0
+   Smooth timing + optimized rendering
 ========================================== */
 
-const t0 = performance.now();
+const cinematicStart = performance.now();
 const login = $("#login");
 
 let off =
-  (matchMedia("(prefers-reduced-motion:reduce)").matches || !G)
+  (matchMedia("(prefers-reduced-motion: reduce)").matches || !G)
     ? 20.7
     : 0;
 
 let shown = false;
 let T = 0;
 let done = false;
+let animationFrame = null;
+let lastFrame = 0;
 
-$("#skip").onclick = () => {
-  off += Math.max(0, 17.4 - T);
-};
+const INTRO_DURATION = 20.6;
+const TARGET_FRAME_TIME = 1000 / 60;
 
-function loop(now) {
-  T = (now - t0) / 1000 * 1.3 + off;
+function finishIntro() {
+  if (done) return;
 
-  if (T < 20.6 && G) {
-    intro(T);
-  } else if (!done) {
-    done = true;
+  done = true;
 
+  c.style.opacity = "0";
+
+  setTimeout(() => {
     c.style.display = "none";
     $("#title").style.display = "none";
+  }, 1000);
+}
+
+function skipIntro() {
+  off += Math.max(0, 17.4 - T);
+}
+
+$("#skip").addEventListener("click", skipIntro);
+
+function loop(now) {
+  animationFrame = requestAnimationFrame(loop);
+
+  // Limit unnecessary rendering
+  if (now - lastFrame < TARGET_FRAME_TIME) return;
+
+  lastFrame = now;
+
+  T = (now - cinematicStart) / 1000 * 1.3 + off;
+
+  // MAIN CINEMATIC
+  if (T < INTRO_DURATION && G) {
+    intro(T);
+  } else {
+    finishIntro();
   }
 
-  if (T > 15.2 && G2) {
-    mx += (tx - mx) * .05;
-    my += (ty - my) * .05;
+  // WATER REFLECTIONS
+  if (T > 15.2 && G2 && !document.hidden) {
+    mx += (tx - mx) * 0.035;
+    my += (ty - my) * 0.035;
 
     G2.g.uniform2f(
       G2.g.getUniformLocation(G2.p, "M"),
@@ -1094,6 +1121,7 @@ function loop(now) {
     draw(G2, now / 1000, { U: pur });
   }
 
+  // LOGIN REVEAL
   if (!shown && T > 17.6) {
     shown = true;
     login.classList.add("show");
@@ -1102,8 +1130,15 @@ function loop(now) {
   if (T > 17) {
     $("#skip").style.display = "none";
   }
-
-  requestAnimationFrame(loop);
 }
 
+// Pause expensive graphics when the tab is hidden
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !done) {
+    lastFrame = 0;
+  }
+});
+
 requestAnimationFrame(loop);
+
+
